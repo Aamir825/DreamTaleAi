@@ -1,0 +1,21 @@
+rules_version = '2';
+
+// Starter Firestore security rules for DreamTales AI.
+// NOTE: These are permissive for development. Tighten before production —
+// ideally gate writes behind Firebase Auth and validate ownership via userId.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /stories/{storyId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(
+        ['title', 'content', 'childName', 'age', 'language', 'category', 'createdAt']
+      );
+      allow update, delete: if true;
+    }
+
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+  }
+}
